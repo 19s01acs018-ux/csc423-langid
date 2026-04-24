@@ -1,0 +1,33 @@
+{
+  "best": "Logistic Regression",
+  "results": [
+    {
+      "model": "Naive Bayes",
+      "accuracy": 0.9719,
+      "precision": 0.9727,
+      "recall": 0.9719,
+      "f1": 0.9716
+    },
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.9969,
+      "precision": 0.9969,
+      "recall": 0.9969,
+      "f1": 0.9969
+    },
+    {
+      "model": "SVM (LinearSVC)",
+      "accuracy": 0.9969,
+      "precision": 0.9969,
+      "recall": 0.9969,
+      "f1": 0.9969
+    },
+    {
+      "model": "Decision Tree",
+      "accuracy": 0.9906,
+      "precision": 0.9908,
+      "recall": 0.9906,
+      "f1": 0.9906
+    }
+  ]
+}
