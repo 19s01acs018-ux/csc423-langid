@@ -1,7 +1,7 @@
 """
 CSC423 NLP Term Project
 Language Identification System for Short Text in Swahili and Local Kenyan Languages
-Author: [Your Name]
+Author: TONNY ARIWI
 """
 
 import pandas as pd
@@ -30,9 +30,9 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-# ─────────────────────────────────────────────
+
 # 1. DATA LOADING
-# ─────────────────────────────────────────────
+
 def load_data(filepath="dataset.csv"):
     df = pd.read_csv(filepath)
     print(f"[DATA] Loaded {len(df)} samples")
@@ -40,9 +40,9 @@ def load_data(filepath="dataset.csv"):
     return df
 
 
-# ─────────────────────────────────────────────
+
 # 2. DATA PREPROCESSING
-# ─────────────────────────────────────────────
+
 SHENG_NORMALISE = {
     "base":   "home", "mob":  "many", "poa": "cool", "buda": "friend",
     "maze":   "wow",  "fala": "fool", "vibes": "feelings", "show": "event",
@@ -62,9 +62,9 @@ def preprocess_text(text: str) -> str:
     """
     text = str(text).lower()
     text = re.sub(r"http\S+|www\S+|@\S+", " ", text)
-    text = re.sub(r"[^\w\s]", " ", text)          # remove punctuation
-    text = re.sub(r"\d+", " ", text)               # remove digits
-    text = re.sub(r"\s+", " ", text).strip()       # collapse spaces
+    text = re.sub(r"[^\w\s]", " ", text)        
+    text = re.sub(r"\d+", " ", text)               
+    text = re.sub(r"\s+", " ", text).strip()       
 
     # Sheng normalisation
     tokens = text.split()
@@ -78,9 +78,9 @@ def preprocess_dataframe(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-# ─────────────────────────────────────────────
+
 # 3. FEATURE EXTRACTION  (char n-grams + word TF-IDF)
-# ─────────────────────────────────────────────
+
 def build_vectorizer():
     """Character n-grams (2-4) are highly effective for language ID."""
     return TfidfVectorizer(
@@ -91,9 +91,9 @@ def build_vectorizer():
     )
 
 
-# ─────────────────────────────────────────────
+
 # 4. MODEL DEFINITIONS
-# ─────────────────────────────────────────────
+
 def get_models():
     return {
         "Naive Bayes":          MultinomialNB(alpha=0.5),
@@ -103,9 +103,9 @@ def get_models():
     }
 
 
-# ─────────────────────────────────────────────
+
 # 5. TRAINING & EVALUATION
-# ─────────────────────────────────────────────
+
 def evaluate_model(name, model, X_test, y_test, label_names):
     y_pred = model.predict(X_test)
     results = {
@@ -125,7 +125,7 @@ def train_and_evaluate(df):
     y = np.array(df['language'].tolist())
     label_names = sorted(df['language'].unique())
 
-    # Use stratify only when all classes have >=2 members
+
     from collections import Counter
     counts = Counter(y)
     can_stratify = all(v >= 2 for v in counts.values())
@@ -157,9 +157,9 @@ def train_and_evaluate(df):
     return vectorizer, trained_models, all_results, label_names, y_test
 
 
-# ─────────────────────────────────────────────
+
 # 6. PLOTS
-# ─────────────────────────────────────────────
+
 def plot_comparison(all_results, out_dir="outputs"):
     os.makedirs(out_dir, exist_ok=True)
     names    = [r['model'] for r in all_results]
@@ -207,9 +207,9 @@ def plot_confusion_matrix(best_model_result, y_test, label_names, out_dir="outpu
     print(f"[PLOT] Saved {path}")
 
 
-# ─────────────────────────────────────────────
+
 # 7. SAVE BEST MODEL
-# ─────────────────────────────────────────────
+
 def save_best_model(vectorizer, trained_models, all_results, out_dir="outputs"):
     os.makedirs(out_dir, exist_ok=True)
     best = max(all_results, key=lambda r: r['f1'])
@@ -231,18 +231,18 @@ def save_best_model(vectorizer, trained_models, all_results, out_dir="outputs"):
     return best['model']
 
 
-# ─────────────────────────────────────────────
+
 # 8. INFERENCE
-# ─────────────────────────────────────────────
+
 def predict(text: str, vectorizer, model) -> str:
     clean = preprocess_text(text)
     vec   = vectorizer.transform([clean])
     return model.predict(vec)[0]
 
 
-# ─────────────────────────────────────────────
+
 # MAIN
-# ─────────────────────────────────────────────
+
 if __name__ == "__main__":
     df = load_data("dataset.csv")
     df = preprocess_dataframe(df)
@@ -255,7 +255,7 @@ if __name__ == "__main__":
 
     best_name = save_best_model(vectorizer, trained_models, all_results)
 
-    # Quick inference demo
+
     test_inputs = [
         "Habari yako leo",
         "Wacha tuende base",
